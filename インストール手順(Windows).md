@@ -17,6 +17,7 @@
 * [Choreonoid](http://choreonoid.org/ja/download.html)
 
 choreonoid-1.5.0.zipをダウンロードして適当な場所に展開してください。
+ChoreonoidのGithubの最新のソースコードですが、少なくともこちらの環境ではビルドに成功していないので1.5.0を入手してください。
 このページでは`C:/workspace/choreonoid-1.5.0`に展開します。
 
 ただし、Qtのmocファイル生成時にパスに日本語が入っていると失敗する場合があるようなので、C:\workspace等に展開する事をお勧めします。
