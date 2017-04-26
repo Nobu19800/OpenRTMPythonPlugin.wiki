@@ -91,6 +91,13 @@ Configureボタンを押すと必要ライブラリの情報の収集等が始�
 * BUILD_PYTHON_PLUGIN
 * BUILD_OPENRTM_PYTHON_PLUGIN
 
+※OpenRTMプラグインがインストールされていなくてもOpenRTMPythonプラグインは動作できますが、動作確認で[ChoreonoidのOpenRTMプラグインのチュートリアル](http://choreonoid.org/ja/manuals/latest/openrtm/tank-joystick-project.html)のアイテムを使用するためCORBAプラグイン、OpenRTMプラグインのインストールが必要です。
+次ページの動作確認を実施する場合は以下の項目のチェックを入れてください。
+
+* ENABLE_CORBA
+* BUILD_CORBA_PLUGIN
+* BUILD_OPENRTM_PLUGIN
+
 `Generate`ボタンを押せばソリューションファイルやプロジェクトファイルが生成されます。
 
 ## Visual Studio
