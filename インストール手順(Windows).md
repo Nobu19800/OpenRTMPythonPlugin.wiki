@@ -3,7 +3,8 @@
 * [Choreonoidのビルド](Choreonoidのビルド)
 
 
-このページではChoreonoidをソースからビルドします。自信のない人は諦めてください。
+このページではChoreonoidをソースからビルドします。
+以下の手順は上級者向けだと思うので、自信がない場合は諦めてください。
 
 需要があるようならばビルド済みのファイルを配布することも考えます。
 
@@ -16,6 +17,7 @@
 * [Choreonoid](http://choreonoid.org/ja/download.html)
 
 choreonoid-1.5.0.zipをダウンロードして適当な場所に展開してください。
+このページでは`C:/workspace/choreonoid-1.5.0`に展開します。
 
 ただし、Qtのmocファイル生成時にパスに日本語が入っていると失敗する場合があるようなので、C:\workspace等に展開する事をお勧めします。
 
@@ -53,14 +55,93 @@ Python 2.7をインストールしてください。
 
 * [OpenRTMPythonPlugin](https://github.com/Nobu19800/OpenRTMPythonPlugin/archive/master.zip)
 Choreonoidを展開したフォルダのsampleフォルダに展開してください。
+この例では`C:/workspace/choreonoid-1.5.0/sample/OpenRTMPythonPlugin`に展開します。
 
 <pre>
-choreonoid
+choreonoid-1.5.0
     |
     |- sample
          |- OpenRTMPythonPlugin
 </pre>
 
 #Choreonoidのビルド
+## CMake
 CMake(cmake-gui)を起動してください。
 
+![cmake_choreonoid1](https://cloud.githubusercontent.com/assets/6216077/25434221/722e2f2e-2ac6-11e7-83d0-1b65290b7c46.png)
+
+`Where is the source code`にはChoreonoidを展開したディレクトリパスを指定してください。
+
+`Where to build the binaries`には適当なフォルダをしていします。
+この例では`C:/workspace/choreonoid-1.5.0/build`に設定します。
+
+Configureボタンを押すと必要ライブラリの情報の収集等が始まります。
+途中で`BOOST_LIBRARYDIR`、`BOOST_ROOT`、`EIGEN_DIR`の設定が必要になる場合があるので設定してください。
+
+|Name|Value|
+|---|---|
+|BOOST_LIBRARYDIR|`C:/local/boost_1_63_0/lib32-msvc-12.0`|
+|BOOST_ROOT|`C:/local/boost_1_63_0`|
+|EIGEN_DIR|`C:/workspace/eigen`|
+
+以下の項目にチェックを入れてください。
+
+* ENABLE_PYTHON
+* BUILD_PYTHON_PLUGIN
+* BUILD_OPENRTM_PYTHON_PLUGIN
+
+`Generate`ボタンを押せばソリューションファイルやプロジェクトファイルが生成されます。
+
+## Visual Studio
+
+生成されたChoreonoid.slnをダブルクリックしてVisual Studioを起動してください。
+
+
+そのままの状態ではPythonプラグインでコンパイルエラーが発生するため一部のソースコードをコメントアウトします。
+
+### PyEigenTypes
+280～317行目付近をコメントアウトしてください。
+<pre>
+void exportPyEigenTypes()
+{
+	
+    numpy = python::import("numpy");
+    numpy_ndarray = numpy.attr("ndarray");
+    numpy_array = numpy.attr("array");
+    numpy_ndarray_tolist = numpy_ndarray.attr("tolist");
+    /*
+    python::to_python_converter<Vector2, Vector_to_ndarray_converter<Vector2> >();
+    ndarray_to_Vector_converter<Vector2, 2>();
+    pylist_to_Vector_converter<Vector2, 2>();
+
+    (省略)
+
+    python::to_python_converter<Position, Transform_to_ndarray_converter<Position> >();
+    ndarray_to_Transform_converter<Position>();
+    pylist_to_Transform_converter<Position>();
+    */
+    python::def("rpyFromRot", cnoid::rpyFromRot);
+</pre>
+
+### PyBodyModule.cpp
+127～209行目付近をコメントアウトしてください。
+
+<pre>
+    boost::python::import("cnoid.Util");
+	
+    {
+        /*
+        scope linkScope = 
+            class_< Link, LinkPtr, bases<Referenced> >("Link")
+
+     (省略)
+            .def("info", Link_info)
+            .def("info", Link_info2)
+            .def("floatInfo", Link_floatInfo)
+            ;
+            */
+		
+        enum_<Link::JointType>("JointType")
+</pre>
+
+最後にビルドしてエラーが出なければ終了です。
