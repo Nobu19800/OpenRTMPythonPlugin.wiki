@@ -154,4 +154,10 @@ void exportPyEigenTypes()
         enum_<Link::JointType>("JointType")
 </pre>
 
-最後にビルドしてエラーが出なければ終了です。
+次にソリューションのビルドを行ってください。
+
+最後にINSTALLのプロジェクトを右クリックして、`INSTALLのみをビルド`を選択してください。
+
+![vs_choreonoid2](https://cloud.githubusercontent.com/assets/6216077/25438392/435c6e8c-2ad4-11e7-8b7c-9f0e39949659.png)
+
+これで`C:/Choreonoid`にChoreonoidがインストールされます。
