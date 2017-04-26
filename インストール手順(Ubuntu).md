@@ -46,3 +46,19 @@ cmake .. -DENABLE_PYTHON=ON -DBUILD_PYTHON_PLUGIN=ON -DBUILD_OPENRTM_PYTHON_PLUG
 make
 sudo make install 
 </pre>
+
+※OpenRTMプラグインがインストールされていなくてもOpenRTMPythonプラグインは動作できますが、動作確認で[ChoreonoidのOpenRTMプラグインのチュートリアル](http://choreonoid.org/ja/manuals/latest/openrtm/tank-joystick-project.html)のアイテムを使用するためCORBAプラグイン、OpenRTMプラグインのインストールが必要です。
+次ページの動作確認を実施する場合はOpenRTM-aist(C++版)のインストールを行う必要があります。
+
+<pre>
+wget http://svn.openrtm.org/OpenRTM-aist/tags/RELEASE_1_1_2/OpenRTM-aist/build/pkg_install_ubuntu.sh
+sudo sh pkg_install_ubuntu.sh
+</pre>
+
+cmakeコマンドのオプションを変更してビルドしてください。
+
+<pre>
+cmake .. -DENABLE_PYTHON=ON -DBUILD_PYTHON_PLUGIN=ON -DBUILD_OPENRTM_PYTHON_PLUGIN=ON -DENABLE_CORBA = ON -DBUILD_CORBA_PLUGIN=ON -DBUILD_OPENRTM_PLUGIN=ON
+</pre>
+
+
