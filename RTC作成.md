@@ -120,4 +120,4 @@ self.ControlLink.lightOn(self.light, True)
 </pre>
 
 
-各関数を実装したら、[動作確認](動作確認)の手順で
+各関数を実装したら、[動作確認](動作確認)の手順でアイテムの追加、Pythonファイルの設定を行うとRTCが起動します。
