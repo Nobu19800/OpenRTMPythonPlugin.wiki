@@ -1,6 +1,7 @@
 # 目次
 * [ダウンロード](ダウンロード)
 * [インストール](インストール)
+* [動作確認に必要なソフトウェアのインストール](動作確認に必要なソフトウェアのインストール)
 
 [Choreonoid公式サイト](http://choreonoid.org/ja/manuals/latest/install/build-ubuntu.html)の手順と同じなので、あまり詳細には説明しません。
 
@@ -64,3 +65,27 @@ cmake .. -DENABLE_PYTHON=ON -DBUILD_PYTHON_PLUGIN=ON -DBUILD_OPENRTM_PYTHON_PLUG
 </pre>
 
 
+## 動作確認に必要なソフトウェアのインストール
+動作確認のためにゲームパッドのRTCを使用しますが、このRTCの動作には[PySDL2](http://pysdl2.readthedocs.io/en/rel_0_9_5/)がインストールされている必要があります。
+
+動作確認用のRTCに必要というだけなので、次ページの動作確認を行わない場合はインストールの必要はありません。
+
+以下のコマンドを入力してください。
+
+<pre>
+wget https://bitbucket.org/marcusva/py-sdl2/downloads/PySDL2-0.9.5.tar.gz
+tar xf PySDL2-0.9.5.tar.gz
+cd PySDL2-0.9.5
+sudo python setup.py install
+</pre>
+
+
+
+
+さらにSDL2のインストールが必要なので、以下のコマンドでインストールしてください。
+
+<pre>
+sudo apt-get install libsdl2-2.0-0 libsdl2-image-2.0-0
+</pre>
+
+これで準備完了です。
