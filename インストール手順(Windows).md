@@ -1,6 +1,7 @@
-#目次
+# 目次
 * [ダウンロード](ダウンロード)
 * [Choreonoidのビルド](Choreonoidのビルド)
+* [動作確認に必要なソフトウェアのインストール](動作確認に必要なソフトウェアのインストール)
 
 
 このページではChoreonoidをソースからビルドします。
@@ -161,3 +162,27 @@ void exportPyEigenTypes()
 ![vs_choreonoid2](https://cloud.githubusercontent.com/assets/6216077/25438392/435c6e8c-2ad4-11e7-8b7c-9f0e39949659.png)
 
 これで`C:/Choreonoid`にChoreonoidがインストールされます。
+
+
+## 動作確認に必要なソフトウェアのインストール
+動作確認のためにゲームパッドのRTCを使用しますが、このRTCの動作には[PySDL2](http://pysdl2.readthedocs.io/en/rel_0_9_5/)がインストールされている必要があります。
+
+動作確認用のRTCに必要というだけなので、次ページの動作確認を行わない場合はインストールの必要はありません。
+
+ソースコードをダウンロードしてください。
+
+* [PySDL2-0.9.5.zip](https://bitbucket.org/marcusva/py-sdl2/downloads/)
+
+
+コマンドプロンプトでダウンロードしたフォルダに移動して以下のコマンドでインストールします。
+
+<pre>
+> python setup.py install
+</pre>
+
+
+さらにSDL2のランタイムライブラリが必要なので、ダウンロードして`SDL2.dll`を`C/Python27`にコピーしてください。
+
+* [SDL2-2.0.5](https://www.libsdl.org/download-2.0.php)
+
+これで準備完了です。
