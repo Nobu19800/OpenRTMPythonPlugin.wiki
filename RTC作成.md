@@ -20,7 +20,7 @@
 
 |関数名|引数|説明|
 |---|---|---|
-|setBody|body, ControlLinkObj|Bodyオブジェクトを設定する関数(必須)<br>ControlLinkObjは関節の入出力などを行う関数を定義したモジュール|
+|setBody|body|Bodyオブジェクトを設定する関数(必須)|
 |inputFromSimulator||センサの計測値などをアウトポートから出力する処理等を記述する関数(任意)<br>シミュレーションステップ後に実行される|
 |inputFromSimulator||アクチュエータのトルクなどをインポートから入力する処理等を記述する関数(任意)<br>シミュレーションステップ前に実行される|
 
@@ -28,6 +28,10 @@
 具体的には以下のようになります。
 
 <pre>
+from CnoidLink import controlLink
+
+(省略)
+
 class TankIo(OpenRTM_aist.DataFlowComponentBase):
 	##
 	# @brief constructor
@@ -37,20 +41,20 @@ class TankIo(OpenRTM_aist.DataFlowComponentBase):
 
 	(省略)
 
-	def setBody(self, body, ControlLinkObj):
+	def setBody(self, body):
 		self.ioBody = body
-		self.ControlLink = ControlLinkObj
-		self.cannonY = self.ControlLink.getLink(self.ioBody, "CANNON_Y")
-		self.cannonP = self.ControlLink.getLink(self.ioBody, "CANNON_P")
-		self.crawlerL = self.ControlLink.getLink(self.ioBody, "CRAWLER_TRACK_L")
-		self.crawlerR = self.ControlLink.getLink(self.ioBody, "CRAWLER_TRACK_R")
-
-		self.light = self.ControlLink.getLight(self.ioBody, "MainLight")
+		self.cannonY = controlLink.getLink(self.ioBody, "CANNON_Y")
+		self.cannonP = controlLink.getLink(self.ioBody, "CANNON_P")
+		self.crawlerL = controlLink.getLink(self.ioBody, "CRAWLER_TRACK_L")
+		self.crawlerR = controlLink.getLink(self.ioBody, "CRAWLER_TRACK_R")
+		
+		
+		self.light = controlLink.getLight(self.ioBody, "MainLight")
 
 	def inputFromSimulator(self):
 		if self.ioBody:
-			self._d_angles.pan = self.ControlLink.getJointPosition(self.cannonY)
-			self._d_angles.tilt = self.ControlLink.getJointPosition(self.cannonP)
+			self._d_angles.pan = controlLink.getJointPosition(self.cannonY)
+			self._d_angles.tilt = controlLink.getJointPosition(self.cannonP)
 			
 			OpenRTM_aist.setTimestamp(self._d_angles)
 			self._anglesOut.write()
@@ -61,8 +65,8 @@ class TankIo(OpenRTM_aist.DataFlowComponentBase):
 		if self.ioBody:
 			if self._torquesIn.isNew():
 				data = self._torquesIn.read()
-				self.ControlLink.setJointForce(self.cannonY, data.data[0])
-				self.ControlLink.setJointForce(self.cannonP, data.data[1])
+				controlLink.setJointForce(self.cannonY, data.data[0])
+				controlLink.setJointForce(self.cannonP, data.data[1])
 			if self._velocitiesIn.isNew():
 				data = self._velocitiesIn.read()
 				vx = data.data.vx
@@ -71,12 +75,13 @@ class TankIo(OpenRTM_aist.DataFlowComponentBase):
 				rms = (vx + va*wheel_distance)/wheel_radius
 				lms = (vx - va*wheel_distance)/wheel_radius
 				
-				self.ControlLink.setJointVelocity(self.crawlerL, lms)
-				self.ControlLink.setJointVelocity(self.crawlerR, rms)
+				controlLink.setJointVelocity(self.crawlerL, lms)
+				controlLink.setJointVelocity(self.crawlerR, rms)
 			if self._lightSwitchIn.isNew():
 				data = self._lightSwitchIn.read()
 				
-				self.ControlLink.lightOn(self.light, data.data[0])
+				controlLink.lightOn(self.light, data.data[0])
+
 
 	(省略)
 
@@ -89,14 +94,13 @@ getLink関数でLinkオブジェクト、getLight関数でLightオブジェク�
 引数にはLinkの名称を入力してください。
 
 <pre>
-	def setBody(self, body, ControlLinkObj):
+	def setBody(self, body):
 		self.ioBody = body
-		self.ControlLink = ControlLinkObj
-		self.cannonY = self.ControlLink.getLink(self.ioBody, "CANNON_Y")
+		self.cannonY = controlLink.getLink(self.ioBody, "CANNON_Y")
 
 		(省略)
 
-		self.light = self.ControlLink.getLight(self.ioBody, "MainLight")
+		self.light = controlLink.getLight(self.ioBody, "MainLight")
 </pre>
 
 
@@ -105,7 +109,7 @@ getLink関数でLinkオブジェクト、getLight関数でLightオブジェク�
 位置、角度の場合はsetJointPosition関数、速度、角速度の場合はsetJointVelocity関数を使用します。
 
 <pre>
-self.ControlLink.setJointForce(self.cannonY, torque)
+controlLink.setJointForce(self.cannonY, torque)
 </pre>
 
 
@@ -113,7 +117,7 @@ self.ControlLink.setJointForce(self.cannonY, torque)
 速度、角速度の場合はgetJointVelocity関数、力、トルクの場合はgetJointForce関数を使用します。
 
 <pre>
-torque = self.ControlLink.getJointPosition(self.cannonY)
+controlLink.getJointPosition(self.cannonY)
 </pre>
 
 ライトのオンオフを設定する場合はlightOn関数を使います。
