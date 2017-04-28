@@ -176,7 +176,7 @@ void exportPyEigenTypes()
 * [PySDL2-0.9.5.zip](https://bitbucket.org/marcusva/py-sdl2/downloads/)
 
 
-コマンドプロンプトでダウンロードしたフォルダに移動して以下のコマンドでインストールします。
+コマンドプロンプトで展開したフォルダに移動して以下のコマンドでインストールします。
 
 <pre>
 > python setup.py install
