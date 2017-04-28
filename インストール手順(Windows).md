@@ -183,7 +183,7 @@ void exportPyEigenTypes()
 </pre>
 
 
-さらにSDL2のランタイムライブラリが必要なので、ダウンロードして`SDL2.dll`を`C/Python27`にコピーしてください。
+さらにSDL2のランタイムライブラリが必要なので、以下をダウンロードして`SDL2.dll`を`C/Python27`にコピーしてください。
 
 * [SDL2-2.0.5](https://www.libsdl.org/download-2.0.php)
 
