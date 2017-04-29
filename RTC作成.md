@@ -123,7 +123,7 @@ controlLink.getJointPosition(self.cannonY)
 ライトのオンオフを設定する場合はlightOn関数を使います。
 
 <pre>
-self.ControlLink.lightOn(self.light, True)
+controlLink.lightOn(self.light, True)
 </pre>
 
 
