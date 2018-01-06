@@ -43,6 +43,9 @@ sudo sh pkg_install_python_ubuntu.sh
 Choreonoidのフォルダに移動後、以下のコマンドを入力してください。
 
 <pre>
+cd sample
+git clone https://github.com/Nobu19800/OpenRTMPythonPlugin.git
+cd ..
 mkdir build
 cd build
 cmake .. -DENABLE_PYTHON=ON -DBUILD_PYTHON_PLUGIN=ON -DBUILD_OPENRTM_PYTHON_PLUGIN=ON
